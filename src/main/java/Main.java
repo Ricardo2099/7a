@@ -11,31 +11,27 @@ public class Main {
     private static final double XK = 386;
 
     // Casos adaptados: horas estimadas y datos de 3A, 5A y 6A.
-    private static final double[] PROXY_PERSONAL = {16, 15 ,16 };
+    private static final double[] PROXY_PERSONAL = {14, 14 ,16 };
     private static final double[] LOC_PERSONAL = {438, 438, 524  };
-    private static final double[] HORAS_PERSONALES = {18, 17, 17};
-    // Valor de ejemplo en horas; cambiar por la estimacion que se quiera evaluar.
+    private static final double[] HORAS_PERSONALES = {20, 17, 17};
+   
     private static final double XK_PERSONAL = 20;
 
     public static void main(String[] args) {
         try {
+            String caso = args.length == 0 ? "" : args[0];
+            if (args.length > 1 || (args.length == 1 && !caso.matches("[1-4]"))) {
+                throw new IllegalArgumentException("Indica un caso del 1 al 4 u omite el argumento para ejecutar todos.");
+            }
             List<String> salida = new ArrayList<>();
-            agregarCaso(salida, "Test 1: proxy y LOC (tabla 1)", PROXY, LOC, XK);
-            agregarCaso(salida, "Test 2: proxy y horas (tabla 1)", PROXY, HORAS, XK);
-            if (PROXY_PERSONAL.length == 0 && LOC_PERSONAL.length == 0 && HORAS_PERSONALES.length == 0) {
-                salida.add("Tests 3 y 4 pendientes: no calculables con el historial disponible.");
-                salida.add("Faltan proxies estimados historicos, LOC agregadas/modificadas PSP y proxy estimado de 7A.");
-                salida.add("4A no se realizo; las horas disponibles son aproximaciones retrospectivas, no registros exactos.");
-                salida.add("Las LOC actuales no se usan como estimaciones previas. Ver README.md.");
-            } else {
-                if (PROXY_PERSONAL.length < 3 || PROXY_PERSONAL.length != LOC_PERSONAL.length
-                        || PROXY_PERSONAL.length != HORAS_PERSONALES.length) {
-                    throw new IllegalArgumentException("Se requieren al menos tres registros y arreglos de igual longitud.");
-                }
-                salida.add("Casos personales ADAPTADOS: horas estimadas, LOC totales y horas finales aproximadas.");
-                salida.add("XK_PERSONAL = " + XK_PERSONAL + " horas: valor de EJEMPLO, no estimacion historica de 7A.");
-                agregarCaso(salida, "Test 3 adaptado: horas estimadas y LOC totales", PROXY_PERSONAL, LOC_PERSONAL, XK_PERSONAL);
-                agregarCaso(salida, "Test 4 adaptado: horas estimadas y horas finales aproximadas", PROXY_PERSONAL, HORAS_PERSONALES, XK_PERSONAL);
+            if (caso.isEmpty() || caso.equals("1")) {
+                agregarCaso(salida, "Test 1: proxy y LOC (tabla 1)", PROXY, LOC, XK);
+            }
+            if (caso.isEmpty() || caso.equals("2")) {
+                agregarCaso(salida, "Test 2: proxy y horas (tabla 1)", PROXY, HORAS, XK);
+            }
+            if (caso.isEmpty() || caso.equals("3") || caso.equals("4")) {
+                agregarCasosPersonales(salida, caso);
             }
             OutFile.escribirResultado("resultado.txt", salida);
             salida.forEach(System.out::println);
@@ -43,6 +39,26 @@ public class Main {
         } catch (IOException | IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
+        }
+    }
+
+    private static void agregarCasosPersonales(List<String> salida, String caso) {
+        boolean ejecutarCaso3 = caso.isEmpty() || caso.equals("3");
+        boolean ejecutarCaso4 = caso.isEmpty() || caso.equals("4");
+        if (PROXY_PERSONAL.length == 0 && LOC_PERSONAL.length == 0 && HORAS_PERSONALES.length == 0) {
+            salida.add("Tests 3 y 4 pendientes: no calculables con el historial disponible.");
+            salida.add("Faltan proxies estimados historicos, LOC agregadas/modificadas PSP y proxy estimado de 7A.");
+            salida.add("4A no se realizo; las horas disponibles son aproximaciones retrospectivas, no registros exactos.");
+            salida.add("Las LOC actuales no se usan como estimaciones previas. Ver README.md.");
+        } else {
+            salida.add("Casos personales ADAPTADOS: horas estimadas, LOC totales y horas finales aproximadas.");
+            salida.add("XK_PERSONAL = " + XK_PERSONAL + " horas: valor de EJEMPLO, no estimacion historica de 7A.");
+            if (ejecutarCaso3) {
+                agregarCaso(salida, "Test 3 adaptado: horas estimadas y LOC totales", PROXY_PERSONAL, LOC_PERSONAL, XK_PERSONAL);
+            }
+            if (ejecutarCaso4) {
+                agregarCaso(salida, "Test 4 adaptado: horas estimadas y horas finales aproximadas", PROXY_PERSONAL, HORAS_PERSONALES, XK_PERSONAL);
+            }
         }
     }
 
