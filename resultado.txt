@@ -1,0 +1,50 @@
+Test 1: proxy y LOC (tabla 1)
+n: 10, xk: 386.0
+r: 0.954496574
+r2: 0.911063710
+tail area: 1.775173066e-05
+beta0: -22.552532752
+beta1: 1.727932426
+yk: 644.429383764
+Range: 230.001719722
+UPI (70%): 874.431103486
+LPI (70%): 414.427664042
+
+Test 2: proxy y horas (tabla 1)
+n: 10, xk: 386.0
+r: 0.933306898
+r2: 0.871061766
+tail area: 7.982027792e-05
+beta0: -4.038881575
+beta1: 0.168126650
+yk: 60.858005280
+Range: 27.557647475
+UPI (70%): 88.415652755
+LPI (70%): 33.300357804
+
+Casos personales ADAPTADOS: horas estimadas, LOC totales y horas finales aproximadas.
+XK_PERSONAL = 20.0 horas: valor de EJEMPLO, no estimacion historica de 7A.
+Test 3 adaptado: horas estimadas y LOC totales
+n: 3, xk: 20.0
+r: 0.500000000
+r2: 0.250000000
+tail area: 6.666666667e-01
+beta0: -207.000000000
+beta1: 43.000000000
+yk: 653.000000000
+Range: 648.229185586
+UPI (70%): 1301.229185586
+LPI (70%): 4.770814414
+
+Test 4 adaptado: horas estimadas y horas finales aproximadas
+n: 3, xk: 20.0
+r: 0.500000000
+r2: 0.250000000
+tail area: 6.666666667e-01
+beta0: 9.500000000
+beta1: 0.500000000
+yk: 19.500000000
+Range: 7.537548670
+UPI (70%): 27.037548670
+LPI (70%): 11.962451330
+
